@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/flashback/flashback.gd" id="script"]
+
+[node name="Flashback" type="CanvasLayer"]
+layer = 10
+script = ExtResource("script")
+
+[node name="Tint" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.22, 0, 0.01, 0.82)
+
+[node name="Text" type="Label" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 30
+text = "Rückblende (Platzhalter)
+
+[E] Zurück zum Tatort"
+horizontal_alignment = 1
+vertical_alignment = 1

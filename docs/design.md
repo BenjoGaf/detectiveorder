@@ -8,11 +8,11 @@
 ## Entschieden
 
 - 2 Spieler, Koop
+- 3D aus der Ego-Perspektive
+- Engine: Godot 4.8
 
 ## Offen
 
-- 2D von oben oder 3D aus der Ego-Perspektive?
-- Engine (Vorschlag: Godot; die genaue Version danach in `AGENTS.md` festhalten)
 - Online-Koop oder gemeinsam an einem Gerät? (Vorschlag: online, damit jeder einen eigenen Bildschirm hat)
 - Story, Schauplatz und Zeit
 

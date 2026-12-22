@@ -16,6 +16,26 @@ Diese Datei gilt für beide. `CLAUDE.md` importiert sie nur, Regeln deshalb imme
 - Nicht an Dateien arbeiten, die gerade in einem anderen offenen Pull Request geändert werden. Das gilt besonders für Szenen und Grafiken, die sich schlecht zusammenführen lassen.
 - Im Pull Request beschreiben, was sich geändert hat und wie man es testet.
 
+## Technik
+
+- Godot **4.8** (Standard-Version, GDScript). Beide benutzen genau diese Version, ein Wechsel wird gemeinsam entschieden.
+- Ordner:
+  - `game/crime_scene/`: Tatort-Raum, verbindet die Teile miteinander
+  - `game/player/`: Ego-Steuerung und Benutzen von Objekten
+  - `game/flashback/`: Blutspur und Rückblende
+  - `game/ui/`: Anzeige im Spiel
+  - `tests/`: automatische Tests
+- Benutzbare Objekte liegen auf Physik-Ebene 2 und haben `prompt` und `interact()`, siehe `game/flashback/blood_trace.gd`.
+- Namen im Code auf Englisch, Kommentare und Spieltexte auf Deutsch.
+- `.uid`- und `.import`-Dateien gehören ins Repo, `.godot/` nicht.
+
+Vor jedem Pull Request testen (der erste Befehl ist nach dem Klonen und bei neuen Dateien nötig):
+
+```bash
+godot --headless --path . --import
+godot --headless --path . -s tests/test_crime_scene.gd
+```
+
 ## Entscheidungen
 
 - Offene Punkte in `docs/design.md` nicht selbst entscheiden, sondern nachfragen.

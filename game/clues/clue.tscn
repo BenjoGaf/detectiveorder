@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/clues/clue.gd" id="script"]
+
+[sub_resource type="StyleBoxFlat" id="paper"]
+bg_color = Color(0.055, 0.075, 0.085, 0.98)
+border_width_left = 4
+border_color = Color(0.95, 0.66, 0.28, 1)
+content_margin_left = 28.0
+content_margin_right = 28.0
+content_margin_top = 18.0
+content_margin_bottom = 18.0
+
+[node name="Clue" type="StaticBody3D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("script")
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="Panel" type="PanelContainer" parent="Overlay"]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = 25.0
+offset_right = 220.0
+offset_bottom = 125.0
+theme_override_styles/panel = SubResource("paper")
+
+[node name="Text" type="Label" parent="Overlay/Panel"]
+layout_mode = 2
+theme_override_constants/line_spacing = 8
+theme_override_font_sizes/font_size = 21
+horizontal_alignment = 1
+autowrap_mode = 2

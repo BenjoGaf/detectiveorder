@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://game/clues/clue.tscn" id="base"]
+
+[sub_resource type="BoxShape3D" id="hit_shape"]
+size = Vector3(0.34, 0.08, 0.26)
+
+[sub_resource type="StandardMaterial3D" id="cream"]
+albedo_color = Color(1, 0.89, 0.64, 1)
+
+[sub_resource type="BoxMesh" id="cream_box"]
+material = SubResource("cream")
+
+[sub_resource type="StandardMaterial3D" id="ink"]
+albedo_color = Color(0.06, 0.08, 0.11, 1)
+
+[sub_resource type="BoxMesh" id="ink_box"]
+material = SubResource("ink")
+
+[node name="Note" instance=ExtResource("base")]
+prompt = "[E] Zettel untersuchen"
+description = "Auf dem Zettel steht nur eine Zahl."
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0, 0)
+shape = SubResource("hit_shape")
+
+[node name="Paper" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+scale = Vector3(0.32, 0.012, 0.23)
+mesh = SubResource("cream_box")
+
+[node name="Mark" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.007, 0)
+scale = Vector3(0.09, 0.002, 0.025)
+mesh = SubResource("ink_box")

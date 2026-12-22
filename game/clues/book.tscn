@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://game/clues/clue.tscn" id="base"]
+
+[sub_resource type="BoxShape3D" id="hit_shape"]
+size = Vector3(0.32, 0.13, 0.42)
+
+[sub_resource type="StandardMaterial3D" id="gold"]
+albedo_color = Color(0.98, 0.61, 0.21, 1)
+
+[sub_resource type="BoxMesh" id="gold_box"]
+material = SubResource("gold")
+
+[sub_resource type="StandardMaterial3D" id="cream"]
+albedo_color = Color(1, 0.89, 0.64, 1)
+
+[sub_resource type="BoxMesh" id="cream_box"]
+material = SubResource("cream")
+
+[sub_resource type="StandardMaterial3D" id="rust"]
+albedo_color = Color(0.63, 0.24, 0.14, 1)
+
+[sub_resource type="BoxMesh" id="rust_box"]
+material = SubResource("rust")
+
+[node name="Book" instance=ExtResource("base")]
+prompt = "[E] Buch untersuchen"
+description = "Eine Seite ist umgeknickt."
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0, 0)
+shape = SubResource("hit_shape")
+
+[node name="Cover" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+scale = Vector3(0.31, 0.1, 0.4)
+mesh = SubResource("gold_box")
+
+[node name="Pages" type="MeshInstance3D" parent="."]
+position = Vector3(-0.012, 0, 0)
+scale = Vector3(0.3, 0.07, 0.39)
+mesh = SubResource("cream_box")
+
+[node name="Title" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.052, 0)
+scale = Vector3(0.17, 0.005, 0.08)
+mesh = SubResource("rust_box")

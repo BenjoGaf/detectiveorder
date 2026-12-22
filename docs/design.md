@@ -12,6 +12,7 @@
 - 3D aus der Ego-Perspektive
 - Rückblende: Einer löst sie aus, beide erleben sie gleichzeitig. Die Rollen Täter und Opfer werden jedes Mal zufällig verteilt. Spielt man allein, bekommt man eine der beiden.
 - Engine: Godot 4.8
+- Im Prototyp ist der Tatort ein Wohnzimmer mit drei vorläufigen Hinweisen. E öffnet und schließt den Untersuchungstext für den eigenen Spieler.
 
 ## Offen
 

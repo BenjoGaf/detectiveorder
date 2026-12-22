@@ -4,8 +4,12 @@ config_version=5
 [application]
 
 config/name="Detective Order"
-run/main_scene="res://game/crime_scene/crime_scene.tscn"
+run/main_scene="res://game/ui/main_menu.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
+
+[autoload]
+
+Network="*res://game/network/network.gd"
 
 [display]
 

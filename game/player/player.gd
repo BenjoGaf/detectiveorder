@@ -1,6 +1,7 @@
 class_name Player
 extends CharacterBody3D
 ## Ego-Steuerung: laufen, umsehen und Dinge vor sich benutzen.
+## Der Spieler des Partners wird nur angezeigt und folgt den empfangenen Bewegungen.
 
 ## Meldet den Hinweistext des angesehenen Objekts, leer wenn nichts da ist.
 signal prompt_changed(text: String)
@@ -9,6 +10,8 @@ const SPEED := 3.0
 const ACCELERATION := 18.0
 const MOUSE_SENSITIVITY := 0.0025
 const MAX_PITCH := deg_to_rad(85.0)
+## Wie schnell der Partner zur empfangenen Position gleitet.
+const REMOTE_SMOOTHING := 15.0
 
 ## Während einer Rückblende auf false: keine Bewegung, kein Umsehen, kein Benutzen.
 var controls_enabled := true:
@@ -16,6 +19,13 @@ var controls_enabled := true:
 		controls_enabled = value
 		_update_target()
 
+## Netzwerk-ID des Partners, 0 solange keiner bereit ist.
+var partner_id := 0
+
+var _is_local := true
+var _remote_position := Vector3.ZERO
+var _remote_yaw := 0.0
+var _remote_pitch := 0.0
 var _target: Node = null
 var _prompt := ""
 
@@ -24,6 +34,16 @@ var _prompt := ""
 
 
 func _ready() -> void:
+	_is_local = is_multiplayer_authority()
+	_remote_position = position
+	set_process_unhandled_input(_is_local)
+	if not _is_local:
+		collision_layer = 0
+		_ray.enabled = false
+		return
+	$Body.hide()
+	$Head/HeadMesh.hide()
+	$Head/Camera.make_current()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
@@ -42,6 +62,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if not _is_local:
+		_follow_partner(delta)
+		return
 	var input := Vector2.ZERO
 	if controls_enabled:
 		input = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
@@ -52,6 +75,22 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 	move_and_slide()
 	_update_target()
+	if partner_id in multiplayer.get_peers():
+		_receive_state.rpc_id(partner_id, position, rotation.y, _head.rotation.x)
+
+
+@rpc("authority", "unreliable_ordered")
+func _receive_state(new_position: Vector3, yaw: float, pitch: float) -> void:
+	_remote_position = new_position
+	_remote_yaw = yaw
+	_remote_pitch = pitch
+
+
+func _follow_partner(delta: float) -> void:
+	var weight := 1.0 - exp(-REMOTE_SMOOTHING * delta)
+	position = position.lerp(_remote_position, weight)
+	rotation.y = lerp_angle(rotation.y, _remote_yaw, weight)
+	_head.rotation.x = lerp_angle(_head.rotation.x, _remote_pitch, weight)
 
 
 func look(relative: Vector2) -> void:

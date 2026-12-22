@@ -6,6 +6,27 @@
 radius = 0.3
 height = 1.8
 
+[sub_resource type="StandardMaterial3D" id="mat_body"]
+albedo_color = Color(0.2, 0.3, 0.42, 1)
+roughness = 0.9
+
+[sub_resource type="CapsuleMesh" id="body"]
+material = SubResource("mat_body")
+radius = 0.28
+height = 1.45
+
+[sub_resource type="StandardMaterial3D" id="mat_head"]
+albedo_color = Color(0.75, 0.58, 0.46, 1)
+
+[sub_resource type="SphereMesh" id="head"]
+material = SubResource("mat_head")
+radius = 0.16
+height = 0.32
+
+[sub_resource type="BoxMesh" id="nose"]
+material = SubResource("mat_head")
+size = Vector3(0.05, 0.05, 0.1)
+
 [node name="Player" type="CharacterBody3D"]
 script = ExtResource("script")
 
@@ -13,11 +34,21 @@ script = ExtResource("script")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("shape")
 
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.725, 0)
+mesh = SubResource("body")
+
 [node name="Head" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
 
+[node name="HeadMesh" type="MeshInstance3D" parent="Head"]
+mesh = SubResource("head")
+
+[node name="Nose" type="MeshInstance3D" parent="Head/HeadMesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.18)
+mesh = SubResource("nose")
+
 [node name="Camera" type="Camera3D" parent="Head"]
-current = true
 fov = 70.0
 near = 0.05
 

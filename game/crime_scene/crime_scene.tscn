@@ -1,7 +1,6 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://game/crime_scene/crime_scene.gd" id="scene"]
-[ext_resource type="PackedScene" path="res://game/player/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://game/flashback/blood_trace.tscn" id="blood"]
 [ext_resource type="PackedScene" path="res://game/flashback/flashback.tscn" id="flashback"]
 [ext_resource type="PackedScene" path="res://game/ui/hud.tscn" id="hud"]
@@ -172,8 +171,7 @@ shape = SubResource("shape_Cabinet")
 [node name="BloodTrace" parent="." instance=ExtResource("blood")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 
-[node name="Player" parent="." instance=ExtResource("player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+[node name="Players" type="Node3D" parent="."]
 
 [node name="Flashback" parent="." instance=ExtResource("flashback")]
 

@@ -7,13 +7,19 @@ var _failures := 0
 
 
 func _initialize() -> void:
+	# Nach einem Skriptfehler endet _run() nie, deshalb ein Zeitlimit.
+	create_timer(30.0).timeout.connect(func() -> void:
+		print("FEHLER  Zeitlimit erreicht")
+		quit(1)
+	)
 	_run()
 
 
 func _run() -> void:
+	await process_frame
 	var scene: Node = load("res://game/crime_scene/crime_scene.tscn").instantiate()
 	root.add_child(scene)
-	var player: CharacterBody3D = scene.get_node("Player")
+	var player: CharacterBody3D = scene.get_node("Players/1")
 	var prompt: Label = scene.get_node("Hud/Prompt")
 	var flashback: CanvasLayer = scene.get_node("Flashback")
 	await _frames(20)

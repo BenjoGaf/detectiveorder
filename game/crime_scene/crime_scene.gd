@@ -1,16 +1,69 @@
 extends Node3D
 ## Verbindet Spieler, Blutspur, Rückblende und Anzeige am Tatort.
+##
+## Jeder Rechner legt zuerst nur den eigenen Spieler an. Der Partner kommt über
+## _hello() dazu, sobald auch er den Tatort geladen hat. Erst danach werden
+## Bewegungen verschickt, sonst gingen sie an einen Spieler, den es noch nicht gibt.
 
-@onready var _player: Player = $Player
+const PLAYER := preload("res://game/player/player.tscn")
+const HOST_ID := 1
+
+var _player: Player
+
+@onready var _players: Node3D = $Players
 @onready var _blood_trace: BloodTrace = $BloodTrace
 @onready var _flashback: Flashback = $Flashback
 @onready var _hud: Hud = $Hud
 
 
 func _ready() -> void:
+	_player = _add_player(multiplayer.get_unique_id())
 	_player.prompt_changed.connect(_hud.show_prompt)
 	_blood_trace.activated.connect(_on_blood_trace_activated)
 	_flashback.finished.connect(_on_flashback_finished)
+	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
+	if not multiplayer.is_server():
+		_hello.rpc_id(HOST_ID)
+	elif Network.is_online():
+		var addresses := " oder ".join(Network.local_addresses())
+		_hud.show_status("Warte auf Partner. Deine Adresse im Heimnetz: " + addresses)
+
+
+func _add_player(id: int) -> Player:
+	var player: Player = PLAYER.instantiate()
+	player.name = str(id)
+	player.set_multiplayer_authority(id)
+	player.position = Vector3(-0.6 if id == HOST_ID else 0.6, 0.0, 2.0)
+	_players.add_child(player)
+	return player
+
+
+@rpc("any_peer", "reliable")
+func _hello() -> void:
+	var partner := multiplayer.get_remote_sender_id()
+	if _players.has_node(str(partner)):
+		return
+	_add_player(partner)
+	_hud.show_status("Partner verbunden")
+	if multiplayer.is_server():
+		_hello.rpc_id(partner)
+	else:
+		_player.partner_id = partner
+		_partner_ready.rpc_id(partner)
+
+
+@rpc("any_peer", "reliable")
+func _partner_ready() -> void:
+	_player.partner_id = multiplayer.get_remote_sender_id()
+
+
+func _on_peer_disconnected(id: int) -> void:
+	_player.partner_id = 0
+	var partner := _players.get_node_or_null(str(id))
+	if partner:
+		_players.remove_child(partner)
+		partner.queue_free()
+	_hud.show_status("Partner hat das Spiel verlassen")
 
 
 func _on_blood_trace_activated() -> void:

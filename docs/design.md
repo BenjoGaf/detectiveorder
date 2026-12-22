@@ -8,12 +8,13 @@
 ## Entschieden
 
 - 2 Spieler, Koop
+- Online, jeder am eigenen Rechner: einer hostet, der andere tritt bei
 - 3D aus der Ego-Perspektive
 - Engine: Godot 4.8
 
 ## Offen
 
-- Online-Koop oder gemeinsam an einem Gerät? (Vorschlag: online, damit jeder einen eigenen Bildschirm hat)
+- Verbindung über das Internet: Bisher tritt man über die Adresse des Hosts bei, das klappt ohne Weiteres nur im selben Netz. Später z. B. über Steam oder einen eigenen Vermittlungsserver?
 - Story, Schauplatz und Zeit
 
 ## Vorschläge

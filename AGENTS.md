@@ -21,11 +21,13 @@ Diese Datei gilt für beide. `CLAUDE.md` importiert sie nur, Regeln deshalb imme
 - Godot **4.8** (Standard-Version, GDScript). Beide benutzen genau diese Version, ein Wechsel wird gemeinsam entschieden.
 - Ordner:
   - `game/crime_scene/`: Tatort-Raum, verbindet die Teile miteinander
+  - `game/network/`: Verbindung der zwei Spieler (Autoload `Network`)
   - `game/player/`: Ego-Steuerung und Benutzen von Objekten
   - `game/flashback/`: Blutspur und Rückblende
-  - `game/ui/`: Anzeige im Spiel
+  - `game/ui/`: Startmenü und Anzeige im Spiel
   - `tests/`: automatische Tests
 - Benutzbare Objekte liegen auf Physik-Ebene 2 und haben `prompt` und `interact()`, siehe `game/flashback/blood_trace.gd`.
+- Jeder Rechner steuert nur den eigenen Spieler. Was der Partner sehen soll, muss per RPC verschickt werden, siehe `game/crime_scene/crime_scene.gd`.
 - Namen im Code auf Englisch, Kommentare und Spieltexte auf Deutsch.
 - `.uid`- und `.import`-Dateien gehören ins Repo, `.godot/` nicht.
 
@@ -34,6 +36,8 @@ Vor jedem Pull Request testen (der erste Befehl ist nach dem Klonen und bei neue
 ```bash
 godot --headless --path . --import
 godot --headless --path . -s tests/test_crime_scene.gd
+godot --headless --path . -s tests/test_multiplayer.gd
+godot --headless --path . -s tests/test_join_failed.gd
 ```
 
 ## Entscheidungen

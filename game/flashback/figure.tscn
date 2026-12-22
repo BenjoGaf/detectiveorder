@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[sub_resource type="CapsuleMesh" id="body"]
+radius = 0.28
+height = 1.45
+
+[sub_resource type="SphereMesh" id="head"]
+radius = 0.16
+height = 0.32
+
+[node name="Figure" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.725, 0)
+mesh = SubResource("body")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Head"]
+mesh = SubResource("head")
+
+[node name="Camera" type="Camera3D" parent="Head"]
+fov = 70.0
+near = 0.05

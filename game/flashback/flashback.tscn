@@ -1,25 +1,73 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://game/flashback/flashback.gd" id="script"]
+[ext_resource type="PackedScene" path="res://game/flashback/figure.tscn" id="figure"]
 
-[node name="Flashback" type="CanvasLayer"]
-layer = 10
+[sub_resource type="StandardMaterial3D" id="mat_killer"]
+shading_mode = 0
+albedo_color = Color(0.015, 0.015, 0.02, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_victim"]
+albedo_color = Color(0.62, 0.6, 0.55, 1)
+roughness = 0.9
+
+[node name="Flashback" type="Node3D"]
+visible = false
 script = ExtResource("script")
 
-[node name="Tint" type="ColorRect" parent="."]
+[node name="Killer" parent="." instance=ExtResource("figure")]
+
+[node name="Body" parent="Killer" index="0"]
+material_override = SubResource("mat_killer")
+
+[node name="Mesh" parent="Killer/Head" index="0"]
+material_override = SubResource("mat_killer")
+
+[node name="Victim" parent="." instance=ExtResource("figure")]
+
+[node name="Body" parent="Victim" index="0"]
+material_override = SubResource("mat_victim")
+
+[node name="Mesh" parent="Victim/Head" index="0"]
+material_override = SubResource("mat_victim")
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+layer = 10
+visible = false
+
+[node name="Tint" type="ColorRect" parent="Overlay"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-color = Color(0.22, 0, 0.01, 0.82)
+color = Color(0.35, 0, 0.01, 1)
 
-[node name="Text" type="Label" parent="."]
+[node name="Fade" type="ColorRect" parent="Overlay"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-theme_override_font_sizes/font_size = 30
-text = "Rückblende (Platzhalter)
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
 
-[E] Zurück zum Tatort"
+[node name="Role" type="Label" parent="Overlay"]
+anchor_right = 1.0
+offset_top = 50.0
+offset_bottom = 100.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 34
 horizontal_alignment = 1
-vertical_alignment = 1
+
+[node name="Caption" type="Label" parent="Overlay"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -110.0
+offset_bottom = -60.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+
+[editable path="Killer"]
+[editable path="Victim"]

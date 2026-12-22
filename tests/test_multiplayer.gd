@@ -37,11 +37,15 @@ func _run_host() -> void:
 	await _seconds(0.3)
 	_shot("1_menue")
 	_check(_network.host("127.0.0.1") == OK, "Hosten klappt")
+	await _until(func() -> bool: return _players().size() == 1, "Host am Tatort")
+	current_scene.get_node("Room/Furniture/DeskDrawer0").interact()
 	var client := OS.create_process(OS.get_executable_path(), [
 		"--headless", "--path", ProjectSettings.globalize_path("res://"),
 		"-s", "tests/test_multiplayer.gd", "--", "--client",
 	])
 	await _until(func() -> bool: return _players().size() == 2, "Gast erscheint")
+	await _until(func() -> bool: return current_scene.get_node("Room/Furniture/Cushion0").position.x > -0.5,
+		"Host sieht das vom Gast verschobene Polster")
 	if _failures:
 		OS.kill(client)
 		return
@@ -74,6 +78,9 @@ func _run_host() -> void:
 func _run_client() -> void:
 	_check(_network.join("127.0.0.1") == OK, "Beitreten startet")
 	await _until(func() -> bool: return _players().size() == 2, "Host erscheint")
+	await _until(func() -> bool: return current_scene.get_node("Room/Furniture/DeskDrawer0").position.z > -1.3,
+		"Gast sieht die vorher geöffnete Schublade")
+	current_scene.get_node("Room/Furniture/Cushion0").interact()
 	await _until(func() -> bool: return _partner() and _partner().position.z < 1.4,
 		"Gast sieht, wie der Host läuft")
 	await _walk("move_right")
@@ -89,6 +96,8 @@ func _run_client() -> void:
 	await _seconds(0.5)
 	_check(_network.join("127.0.0.1") == OK, "Zweites Beitreten startet")
 	await _until(func() -> bool: return _players().size() == 2, "Host erscheint wieder")
+	await _until(func() -> bool: return current_scene.get_node("Room/Furniture/Cushion0").position.x > -0.5,
+		"Polster bleibt nach erneutem Beitritt verschoben")
 	await _until(func() -> bool: return current_scene and current_scene.name == "MainMenu",
 		"Gast landet im Menü, wenn der Host geht")
 	if current_scene and current_scene.name == "MainMenu":

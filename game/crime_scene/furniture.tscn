@@ -1,5 +1,8 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://game/crime_scene/furniture.gd" id="controls"]
+[ext_resource type="Shader" path="res://game/crime_scene/rug.gdshader" id="roll"]
+
 [ext_resource type="Shader" path="res://game/crime_scene/drape.gdshader" id="drape"]
 
 [ext_resource type="Shader" path="res://game/crime_scene/linen.gdshader" id="linen"]
@@ -13,7 +16,7 @@
 [ext_resource type="Shader" path="res://game/crime_scene/wood.gdshader" id="wood"]
 
 [sub_resource type="BoxShape3D" id="Sofa_shape"]
-size = Vector3(2.84, 0.93, 0.96)
+size = Vector3(2.84, 0.52, 0.96)
 
 [sub_resource type="ShaderMaterial" id="teal"]
 shader = ExtResource("cloth")
@@ -78,11 +81,14 @@ size = Vector3(0.42, 1.86, 0.42)
 [sub_resource type="ShaderMaterial" id="cream"]
 shader = ExtResource("linen")
 
-[sub_resource type="StandardMaterial3D" id="weave"]
-albedo_texture = ExtResource("rug")
+[sub_resource type="ShaderMaterial" id="weave"]
+shader = ExtResource("roll")
+shader_parameter/pattern = ExtResource("rug")
 
 [sub_resource type="PlaneMesh" id="rug_box"]
 material = SubResource("weave")
+size = Vector2(2.48, 2.94)
+subdivide_depth = 220
 
 [sub_resource type="StandardMaterial3D" id="glass"]
 shading_mode = 0
@@ -170,12 +176,13 @@ inner_radius = 0.191
 outer_radius = 0.232
 
 [node name="Furniture" type="Node3D"]
+script = ExtResource("controls")
 
 [node name="Sofa" type="StaticBody3D" parent="."]
 position = Vector3(0, 0, -2.48)
 
 [node name="Collision" type="CollisionShape3D" parent="Sofa"]
-position = Vector3(0, 0.465, 0)
+position = Vector3(0, 0.26, 0)
 shape = SubResource("Sofa_shape")
 
 [node name="Base" type="MeshInstance3D" parent="Sofa"]
@@ -287,14 +294,10 @@ position = Vector3(3.96, 1.66, -0.8)
 scale = Vector3(0.08, 1.04, 1.88)
 mesh = SubResource("ink_box")
 
-[node name="RugBorder" type="MeshInstance3D" parent="."]
-position = Vector3(-2.52, 0.005, 0.68)
-scale = Vector3(2.48, 0.01, 2.94)
-mesh = SubResource("gold_box")
-
 [node name="Rug" type="MeshInstance3D" parent="."]
 position = Vector3(-2.52, 0.012, 0.68)
-scale = Vector3(1.22, 1, 1.45)
+extra_cull_margin = 0.2
+instance_shader_parameters/rolled = 0.0
 mesh = SubResource("rug_box")
 
 [node name="Lamp" type="StaticBody3D" parent="."]
@@ -319,6 +322,7 @@ mesh = SubResource("brass")
 position = Vector3(0, 1.68, 0)
 cast_shadow = 0
 mesh = SubResource("shade")
+instance_shader_parameters/power = 1.0
 
 [node name="Light" type="OmniLight3D" parent="Lamp"]
 position = Vector3(0, 1.6, 0)
@@ -762,3 +766,14 @@ mesh = SubResource("soil")
 [node name="Rim" type="MeshInstance3D" parent="."]
 position = Vector3(2.04, 0.375, -2.25)
 mesh = SubResource("rim")
+
+[node name="Switch" type="MeshInstance3D" parent="."]
+position = Vector3(-1.11, 1.36, -2.975)
+scale = Vector3(0.14, 0.18, 0.035)
+mesh = SubResource("gold_box")
+
+[node name="Rocker" type="MeshInstance3D" parent="."]
+position = Vector3(-1.11, 1.36, -2.946)
+rotation = Vector3(-0.2, 0, 0)
+scale = Vector3(0.09, 0.118, 0.028)
+mesh = SubResource("ink_box")

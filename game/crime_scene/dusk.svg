@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1">
+   <stop stop-color="#142c55"/><stop offset=".62" stop-color="#699bc4"/><stop offset="1" stop-color="#eda597"/>
+  </linearGradient>
+  <pattern id="lights" width="78" height="87" patternUnits="userSpaceOnUse">
+   <path fill="#f3cb8b" d="M7 6h9v15H7zM24 6h9v15h-9zM54 38h9v16h-9z"/>
+   <path fill="#516888" d="M7 38h9v16H7zM24 65h9v14h-9zM54 6h9v15h-9z"/>
+  </pattern>
+ </defs>
+ <rect width="640" height="640" fill="url(#sky)"/>
+ <circle cx="440" cy="145" r="44" fill="#dbf2ff"/>
+ <path fill="#addcf5" opacity=".38" d="M0 192l140-12 49 6 120 4zM330 165l170-7 140 7zM130 280l213-10 115 10z"/>
+ <path fill="#354d73" d="M0 640V345h118v59h45V283h65v82h42v76h89V325h80v49h59V259h62v83h80v298z"/>
+ <g fill="#13243e"><path id="houses" d="M0 640V412l80-54 74 54v77h46v-56h96v92h80V410h83v59h65v-79l75-46 41 33v263z"/></g>
+ <use href="#houses" fill="url(#lights)" style="fill:url(#lights)"/>
+</svg>

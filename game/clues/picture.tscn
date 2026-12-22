@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://game/clues/coast.svg" id="coast"]
+
 [ext_resource type="PackedScene" path="res://game/clues/clue.tscn" id="base"]
 
 [sub_resource type="BoxShape3D" id="hit_shape"]
@@ -11,23 +13,12 @@ albedo_color = Color(0.98, 0.61, 0.21, 1)
 [sub_resource type="BoxMesh" id="gold_box"]
 material = SubResource("gold")
 
-[sub_resource type="StandardMaterial3D" id="blue"]
-albedo_color = Color(0.24, 0.56, 0.74, 1)
+[sub_resource type="StandardMaterial3D" id="art"]
+albedo_texture = ExtResource("coast")
 
-[sub_resource type="BoxMesh" id="blue_box"]
-material = SubResource("blue")
-
-[sub_resource type="StandardMaterial3D" id="teal"]
-albedo_color = Color(0.13, 0.37, 0.38, 1)
-
-[sub_resource type="BoxMesh" id="teal_box"]
-material = SubResource("teal")
-
-[sub_resource type="StandardMaterial3D" id="cream"]
-albedo_color = Color(1, 0.89, 0.64, 1)
-
-[sub_resource type="BoxMesh" id="cream_box"]
-material = SubResource("cream")
+[sub_resource type="QuadMesh" id="print"]
+material = SubResource("art")
+size = Vector2(1.07, 0.65)
 
 [node name="Picture" instance=ExtResource("base")]
 prompt = "[E] Bild untersuchen"
@@ -42,17 +33,6 @@ position = Vector3(0, 0, 0)
 scale = Vector3(1.14, 0.72, 0.1)
 mesh = SubResource("gold_box")
 
-[node name="Sky" type="MeshInstance3D" parent="."]
+[node name="Print" type="MeshInstance3D" parent="."]
 position = Vector3(0, 0, 0.052)
-scale = Vector3(1.04, 0.62, 0.01)
-mesh = SubResource("blue_box")
-
-[node name="Sea" type="MeshInstance3D" parent="."]
-position = Vector3(0, -0.18, 0.06)
-scale = Vector3(1.04, 0.26, 0.01)
-mesh = SubResource("teal_box")
-
-[node name="Sun" type="MeshInstance3D" parent="."]
-position = Vector3(0.22, 0.1, 0.06)
-scale = Vector3(0.17, 0.17, 0.01)
-mesh = SubResource("cream_box")
+mesh = SubResource("print")

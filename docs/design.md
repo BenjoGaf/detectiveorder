@@ -10,11 +10,13 @@
 - 2 Spieler, Koop
 - Online, jeder am eigenen Rechner: einer hostet, der andere tritt bei
 - 3D aus der Ego-Perspektive
+- Rückblende: Einer löst sie aus, beide erleben sie gleichzeitig. Die Rollen Täter und Opfer werden jedes Mal zufällig verteilt. Spielt man allein, bekommt man eine der beiden.
 - Engine: Godot 4.8
 
 ## Offen
 
 - Verbindung über das Internet: Bisher tritt man über die Adresse des Hosts bei, das klappt ohne Weiteres nur im selben Netz. Später z. B. über Steam oder einen eigenen Vermittlungsserver?
+- Rückblende: Nur zusehen wie bisher, oder kann man sich darin umsehen oder handeln? Ablauf und Texte sind noch Platzhalter.
 - Story, Schauplatz und Zeit
 
 ## Vorschläge

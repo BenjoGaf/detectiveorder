@@ -36,6 +36,7 @@ Vor jedem Pull Request testen (der erste Befehl ist nach dem Klonen und bei neue
 ```bash
 godot --headless --path . --import
 godot --headless --path . -s tests/test_crime_scene.gd
+godot --headless --path . -s tests/test_flashback.gd
 godot --headless --path . -s tests/test_multiplayer.gd
 godot --headless --path . -s tests/test_join_failed.gd
 ```

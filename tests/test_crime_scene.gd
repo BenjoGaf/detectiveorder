@@ -8,7 +8,7 @@ var _failures := 0
 
 func _initialize() -> void:
 	# Nach einem Skriptfehler endet _run() nie, deshalb ein Zeitlimit.
-	create_timer(30.0).timeout.connect(func() -> void:
+	create_timer(45.0).timeout.connect(func() -> void:
 		print("FEHLER  Zeitlimit erreicht")
 		quit(1)
 	)
@@ -21,7 +21,7 @@ func _run() -> void:
 	root.add_child(scene)
 	var player: CharacterBody3D = scene.get_node("Players/1")
 	var prompt: Label = scene.get_node("Hud/Prompt")
-	var flashback: CanvasLayer = scene.get_node("Flashback")
+	var flashback: Node3D = scene.get_node("Flashback")
 	await _frames(20)
 	_check(player.is_on_floor(), "Spieler steht auf dem Boden")
 	_check(prompt.text == "", "Ohne Blutspur im Blick kein Hinweis")
@@ -38,12 +38,13 @@ func _run() -> void:
 
 	await _tap("interact")
 	_check(flashback.visible, "E startet die Rückblende")
-	_shot("3_rueckblende")
 	var before := player.position
 	await _hold("move_back", 20)
 	_check(player.position.distance_to(before) < 0.05, "In der Rückblende keine Bewegung")
-	await _tap("interact")
-	_check(not flashback.visible, "E beendet die Rückblende")
+	await flashback.finished
+	await _frames(3)
+	_check(not flashback.visible, "Die Rückblende endet von selbst")
+	_check(player.get_node("Head/Camera").current, "Danach wieder die eigene Sicht")
 
 	await _hold("move_back", 240)
 	_check(player.position.z > 2.0 and player.position.z < 3.0, "Wand hält den Spieler auf")

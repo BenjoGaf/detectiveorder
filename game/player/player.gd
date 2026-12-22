@@ -43,7 +43,7 @@ func _ready() -> void:
 		return
 	$Body.hide()
 	$Head/HeadMesh.hide()
-	$Head/Camera.make_current()
+	activate_camera()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
@@ -91,6 +91,10 @@ func _follow_partner(delta: float) -> void:
 	position = position.lerp(_remote_position, weight)
 	rotation.y = lerp_angle(rotation.y, _remote_yaw, weight)
 	_head.rotation.x = lerp_angle(_head.rotation.x, _remote_pitch, weight)
+
+
+func activate_camera() -> void:
+	$Head/Camera.make_current()
 
 
 func look(relative: Vector2) -> void:

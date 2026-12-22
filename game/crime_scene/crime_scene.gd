@@ -20,6 +20,7 @@ func _ready() -> void:
 	_player = _add_player(multiplayer.get_unique_id())
 	_player.prompt_changed.connect(_hud.show_prompt)
 	_blood_trace.activated.connect(_on_blood_trace_activated)
+	_flashback.victim_struck.connect(_blood_trace.show)
 	_flashback.finished.connect(_on_flashback_finished)
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
 	if not multiplayer.is_server():
@@ -66,10 +67,37 @@ func _on_peer_disconnected(id: int) -> void:
 	_hud.show_status("Partner hat das Spiel verlassen")
 
 
+## Nur der Host startet Rückblenden, damit nie zwei gleichzeitig beginnen.
 func _on_blood_trace_activated() -> void:
+	if multiplayer.is_server():
+		_request_flashback()
+	else:
+		_request_flashback.rpc_id(HOST_ID)
+
+
+## Lost die Rollen aus. Der Partner bekommt immer die andere.
+@rpc("any_peer", "reliable")
+func _request_flashback() -> void:
+	if not multiplayer.is_server() or _flashback.visible:
+		return
+	var roles := [Flashback.Role.KILLER, Flashback.Role.VICTIM]
+	roles.shuffle()
+	if _player.partner_id != 0:
+		_start_flashback.rpc_id(_player.partner_id, roles[1])
+	_start_flashback(roles[0])
+
+
+@rpc("authority", "reliable")
+func _start_flashback(role: Flashback.Role) -> void:
 	_player.controls_enabled = false
-	_flashback.start()
+	_players.hide()
+	_blood_trace.hide()
+	_hud.show_crosshair(false)
+	_flashback.start(role, _blood_trace.global_position)
 
 
 func _on_flashback_finished() -> void:
+	_players.show()
+	_hud.show_crosshair(true)
+	_player.activate_camera()
 	_player.controls_enabled = true

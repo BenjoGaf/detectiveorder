@@ -3,7 +3,9 @@ extends SceneTree
 ## Start: godot --headless --path . -s tests/test_multiplayer.gd
 ## Mit `-- --shots=<Ordner>` und ohne --headless entstehen zusätzlich Bilder.
 
-const TIMEOUT := 12.0
+const TIMEOUT := 15.0
+## Hier hinterlegt der Gast seine Rolle, damit der Host sie vergleichen kann.
+const ROLE_FILE := "user://test_multiplayer_role.txt"
 
 var _failures := 0
 var _role := "Host"
@@ -12,7 +14,7 @@ var _network: Node
 
 func _initialize() -> void:
 	# Nach einem Skriptfehler endet _run() nie, deshalb ein Zeitlimit.
-	create_timer(50.0).timeout.connect(func() -> void:
+	create_timer(58.0).timeout.connect(func() -> void:
 		print("FEHLER  Zeitlimit erreicht")
 		quit(1)
 	)
@@ -50,6 +52,10 @@ func _run_host() -> void:
 	await _walk("move_forward")
 	await _until(func() -> bool: return _partner() and _partner().position.x > 1.2,
 		"Host sieht, wie der Gast läuft")
+	await _until(func() -> bool: return _flashback().visible,
+		"Gast löst die Rückblende auch beim Host aus")
+	var role: int = _flashback().role
+	await _until(func() -> bool: return not _flashback().visible, "Rückblende endet beim Host")
 	await _until(func() -> bool: return _players().size() == 1, "Gast verschwindet beim Verlassen")
 	await _until(func() -> bool: return _players().size() == 2, "Gast kann wieder beitreten")
 	await _seconds(0.5)
@@ -59,6 +65,9 @@ func _run_host() -> void:
 		OS.kill(client)
 	else:
 		_check(OS.get_process_exit_code(client) == 0, "Alle Prüfungen beim Gast bestanden")
+	_check(FileAccess.get_file_as_string(ROLE_FILE) == str(1 - role),
+		"Host und Gast haben verschiedene Rollen")
+	DirAccess.remove_absolute(ROLE_FILE)
 	print("Fehlgeschlagen: %d" % _failures)
 
 
@@ -68,6 +77,13 @@ func _run_client() -> void:
 	await _until(func() -> bool: return _partner() and _partner().position.z < 1.4,
 		"Gast sieht, wie der Host läuft")
 	await _walk("move_right")
+	await _seconds(0.5)
+	current_scene.get_node("BloodTrace").interact()
+	await _until(func() -> bool: return _flashback().visible, "Rückblende startet beim Gast")
+	var file := FileAccess.open(ROLE_FILE, FileAccess.WRITE)
+	file.store_string(str(_flashback().role))
+	file.close()
+	await _until(func() -> bool: return not _flashback().visible, "Rückblende endet beim Gast")
 	await _seconds(0.5)
 	_network.leave()
 	await _seconds(0.5)
@@ -83,6 +99,10 @@ func _players() -> Array[Node]:
 	if current_scene and current_scene.has_node("Players"):
 		return current_scene.get_node("Players").get_children()
 	return []
+
+
+func _flashback() -> Node:
+	return current_scene.get_node("Flashback")
 
 
 func _me() -> Node:
